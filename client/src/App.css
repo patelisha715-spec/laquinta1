@@ -1,0 +1,294 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  background: var(--accent);
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.app-header-title h1 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.app-header-title p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.tab {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.tab-active {
+  background: white;
+  color: var(--accent-dark);
+  border-color: white;
+  font-weight: 600;
+}
+
+.app-main {
+  flex: 1;
+  padding: 20px 24px 40px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  color: var(--text-muted);
+}
+
+/* Rate entry toolbar */
+
+.rate-entry-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.save-status {
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+
+.status-saving {
+  color: var(--text-muted);
+}
+
+.status-saved {
+  color: var(--inline);
+}
+
+.status-error {
+  color: var(--under);
+  font-weight: 600;
+}
+
+.status-dirty {
+  color: var(--over);
+}
+
+.save-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.save-button:disabled {
+  background: #b9c4d0;
+  cursor: default;
+}
+
+/* Competitor settings */
+
+.competitor-settings {
+  margin-bottom: 12px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0;
+}
+
+.competitor-settings-panel {
+  margin-top: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+}
+
+.competitor-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.competitor-name-input {
+  flex: 1;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.saving-dot {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+}
+
+/* Tables shared */
+
+.table-scroll {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88rem;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: #f9fafb;
+  border-bottom: 2px solid var(--border);
+  padding: 10px 8px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+tbody td {
+  border-bottom: 1px solid var(--border);
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+
+tbody tr.row-weekend {
+  background: var(--weekend);
+}
+
+tbody tr.row-event {
+  background: var(--event);
+}
+
+tbody tr.row-event td:first-child {
+  box-shadow: inset 3px 0 0 var(--event-border);
+}
+
+tbody tr.row-today td {
+  border-top: 2px solid var(--accent);
+}
+
+.col-date {
+  font-weight: 600;
+  min-width: 110px;
+}
+
+.entry-table input {
+  width: 100%;
+  min-width: 64px;
+  padding: 6px 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.entry-table input:hover {
+  border-color: var(--border);
+}
+
+.entry-table input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: white;
+}
+
+.col-note input {
+  min-width: 180px;
+}
+
+/* Dashboard */
+
+.date-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.event-badge {
+  font-size: 0.72rem;
+  color: var(--over);
+  font-weight: 600;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-underpriced {
+  background: #fbe4e4;
+  color: var(--under);
+}
+
+.status-inline {
+  background: #e2f6e9;
+  color: var(--inline);
+}
+
+.status-overpriced {
+  background: #faedd9;
+  color: var(--over);
+}
+
+.recommendation-cell {
+  white-space: normal;
+  min-width: 280px;
+  color: var(--text);
+}
+
+/* Trend */
+
+.trend h2 {
+  font-size: 1rem;
+  margin: 0 0 16px;
+  color: var(--text);
+}
